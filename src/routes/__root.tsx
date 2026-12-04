@@ -10,6 +10,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/lib/supabase";
 import { AsistenteIA } from "@/components/AsistenteIA";
+import { NEGOCIO } from "@/lib/negocio";
 import {
   Menu,
   X,
@@ -125,6 +126,13 @@ function Navbar() {
             Ferreterías Disponibles
           </a>
 
+          <Link
+            to="/planes"
+            className="text-muted-foreground transition-colors hover:text-foreground [&.active]:text-forge"
+          >
+            Planes
+          </Link>
+
           {session && tieneFerreteria && (
             <Link
               to="/panel"
@@ -177,6 +185,13 @@ function Navbar() {
                 >
                   Ferreterías Disponibles
                 </a>
+                <Link
+                  to="/planes"
+                  onClick={() => setMenuAbierto(false)}
+                  className="block px-3 py-2 text-xs font-bold uppercase tracking-wider text-foreground hover:bg-accent"
+                >
+                  Planes
+                </Link>
                 {session && tieneFerreteria && (
                   <Link
                     to="/panel"
@@ -288,8 +303,39 @@ function RootLayout() {
               SoldArte FerreMALL
             </p>
             <p className="mt-1">
-              Plataforma de ferreterías locales · Armenia, Quindío
+              Plataforma de ferreterías locales · {NEGOCIO.ciudad}
             </p>
+            {(NEGOCIO.correo || NEGOCIO.whatsapp) && (
+              <p className="mt-2">
+                {NEGOCIO.correo && (
+                  <a href={`mailto:${NEGOCIO.correo}`} className="hover:text-forge">
+                    {NEGOCIO.correo}
+                  </a>
+                )}
+                {NEGOCIO.correo && NEGOCIO.whatsapp && " · "}
+                {NEGOCIO.whatsapp && (
+                  <a
+                    href={`https://wa.me/${NEGOCIO.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-forge"
+                  >
+                    WhatsApp
+                  </a>
+                )}
+              </p>
+            )}
+            <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+              <Link to="/planes" className="hover:text-forge">
+                Planes
+              </Link>
+              <Link to="/terminos" className="hover:text-forge">
+                Términos y condiciones
+              </Link>
+              <Link to="/privacidad" className="hover:text-forge">
+                Política de datos
+              </Link>
+            </nav>
           </div>
         </footer>
         <Scripts />

@@ -15,8 +15,13 @@ import { Route as CotizarRouteImport } from './routes/cotizar'
 import { Route as HerramientasRouteImport } from './routes/herramientas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MisPedidosRouteImport } from './routes/mis-pedidos'
+import { Route as PagoResultadoRouteImport } from './routes/pago-resultado'
 import { Route as PanelRouteImport } from './routes/panel'
+import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as VenderRouteImport } from './routes/vender'
+import { Route as ApiWompiEventosRouteImport } from './routes/api/wompi-eventos'
 import { Route as FerreteriaIdRouteImport } from './routes/ferreteria.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -49,14 +54,39 @@ const MisPedidosRoute = MisPedidosRouteImport.update({
   path: '/mis-pedidos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagoResultadoRoute = PagoResultadoRouteImport.update({
+  id: '/pago-resultado',
+  path: '/pago-resultado',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PanelRoute = PanelRouteImport.update({
   id: '/panel',
   path: '/panel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanesRoute = PlanesRouteImport.update({
+  id: '/planes',
+  path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VenderRoute = VenderRouteImport.update({
   id: '/vender',
   path: '/vender',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWompiEventosRoute = ApiWompiEventosRouteImport.update({
+  id: '/api/wompi-eventos',
+  path: '/api/wompi-eventos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FerreteriaIdRoute = FerreteriaIdRouteImport.update({
@@ -72,8 +102,13 @@ export interface FileRoutesByFullPath {
   '/herramientas': typeof HerramientasRoute
   '/login': typeof LoginRoute
   '/mis-pedidos': typeof MisPedidosRoute
+  '/pago-resultado': typeof PagoResultadoRoute
   '/panel': typeof PanelRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
   '/vender': typeof VenderRoute
+  '/api/wompi-eventos': typeof ApiWompiEventosRoute
   '/ferreteria/$id': typeof FerreteriaIdRoute
 }
 export interface FileRoutesByTo {
@@ -83,8 +118,13 @@ export interface FileRoutesByTo {
   '/herramientas': typeof HerramientasRoute
   '/login': typeof LoginRoute
   '/mis-pedidos': typeof MisPedidosRoute
+  '/pago-resultado': typeof PagoResultadoRoute
   '/panel': typeof PanelRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
   '/vender': typeof VenderRoute
+  '/api/wompi-eventos': typeof ApiWompiEventosRoute
   '/ferreteria/$id': typeof FerreteriaIdRoute
 }
 export interface FileRoutesById {
@@ -95,8 +135,13 @@ export interface FileRoutesById {
   '/herramientas': typeof HerramientasRoute
   '/login': typeof LoginRoute
   '/mis-pedidos': typeof MisPedidosRoute
+  '/pago-resultado': typeof PagoResultadoRoute
   '/panel': typeof PanelRoute
+  '/planes': typeof PlanesRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
   '/vender': typeof VenderRoute
+  '/api/wompi-eventos': typeof ApiWompiEventosRoute
   '/ferreteria/$id': typeof FerreteriaIdRoute
 }
 export interface FileRouteTypes {
@@ -108,8 +153,13 @@ export interface FileRouteTypes {
     | '/herramientas'
     | '/login'
     | '/mis-pedidos'
+    | '/pago-resultado'
     | '/panel'
+    | '/planes'
+    | '/privacidad'
+    | '/terminos'
     | '/vender'
+    | '/api/wompi-eventos'
     | '/ferreteria/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -119,8 +169,13 @@ export interface FileRouteTypes {
     | '/herramientas'
     | '/login'
     | '/mis-pedidos'
+    | '/pago-resultado'
     | '/panel'
+    | '/planes'
+    | '/privacidad'
+    | '/terminos'
     | '/vender'
+    | '/api/wompi-eventos'
     | '/ferreteria/$id'
   id:
     | '__root__'
@@ -130,8 +185,13 @@ export interface FileRouteTypes {
     | '/herramientas'
     | '/login'
     | '/mis-pedidos'
+    | '/pago-resultado'
     | '/panel'
+    | '/planes'
+    | '/privacidad'
+    | '/terminos'
     | '/vender'
+    | '/api/wompi-eventos'
     | '/ferreteria/$id'
   fileRoutesById: FileRoutesById
 }
@@ -142,8 +202,13 @@ export interface RootRouteChildren {
   HerramientasRoute: typeof HerramientasRoute
   LoginRoute: typeof LoginRoute
   MisPedidosRoute: typeof MisPedidosRoute
+  PagoResultadoRoute: typeof PagoResultadoRoute
   PanelRoute: typeof PanelRoute
+  PlanesRoute: typeof PlanesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  TerminosRoute: typeof TerminosRoute
   VenderRoute: typeof VenderRoute
+  ApiWompiEventosRoute: typeof ApiWompiEventosRoute
   FerreteriaIdRoute: typeof FerreteriaIdRoute
 }
 
@@ -191,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MisPedidosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pago-resultado': {
+      id: '/pago-resultado'
+      path: '/pago-resultado'
+      fullPath: '/pago-resultado'
+      preLoaderRoute: typeof PagoResultadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/panel': {
       id: '/panel'
       path: '/panel'
@@ -198,11 +270,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planes': {
+      id: '/planes'
+      path: '/planes'
+      fullPath: '/planes'
+      preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vender': {
       id: '/vender'
       path: '/vender'
       fullPath: '/vender'
       preLoaderRoute: typeof VenderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/wompi-eventos': {
+      id: '/api/wompi-eventos'
+      path: '/api/wompi-eventos'
+      fullPath: '/api/wompi-eventos'
+      preLoaderRoute: typeof ApiWompiEventosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ferreteria/$id': {
@@ -222,8 +322,13 @@ const rootRouteChildren: RootRouteChildren = {
   HerramientasRoute: HerramientasRoute,
   LoginRoute: LoginRoute,
   MisPedidosRoute: MisPedidosRoute,
+  PagoResultadoRoute: PagoResultadoRoute,
   PanelRoute: PanelRoute,
+  PlanesRoute: PlanesRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  TerminosRoute: TerminosRoute,
   VenderRoute: VenderRoute,
+  ApiWompiEventosRoute: ApiWompiEventosRoute,
   FerreteriaIdRoute: FerreteriaIdRoute,
 }
 export const routeTree = rootRouteImport

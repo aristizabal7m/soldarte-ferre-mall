@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { cop } from "@/lib/soldarte";
 import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/lib/supabase";
+import { SuscripcionPanel } from "@/components/SuscripcionPanel";
 import {
   Store,
   ShieldAlert,
@@ -554,6 +555,8 @@ function PanelComponent() {
             <span>Ferretería Aprobada</span>
           </span>
         </div>
+
+        <SuscripcionPanel ferreteriaId={ferreteria.id} />
 
         {/* Navegación por Pestañas */}
         <div className="mb-8 flex flex-wrap gap-2 border-b border-border pb-3">
